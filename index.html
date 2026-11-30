@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mis cursos</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
 <style>
@@ -1185,6 +1186,79 @@
   #matriculaLink:hover { background:#d5e5ef; }
   #view-matricula .matricula-table-wrap { overflow-x:auto; }
   #view-matricula .matricula-row { min-width:850px; }
+
+  /* Adaptación responsive: únicamente presentación */
+  #appContent { width: 100%; min-height: 100vh; }
+  .body-row { min-height: calc(100vh - 56px); }
+  .main, .home-wrap { flex: 1; min-width: 0; width: 100%; max-width: none; padding: 28px clamp(20px, 3.5vw, 56px); }
+  #view-matricula { max-width: none !important; }
+  .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-grid > *, .summary-grid > *, .course-card > *, .detail-row > * { min-width: 0; }
+  .course-title, .formula-box, .detail-row, .detail-single, .ev-name { overflow-wrap: anywhere; }
+  .course-details.open { max-height: none; }
+  .cal-grid-wrap { overflow: auto; }
+  .cal-grid-header, .cal-grid-body { min-width: 740px; }
+  .cal-grid-header, .cal-grid-body { grid-template-columns: 64px repeat(7, minmax(0, 1fr)); }
+  .matricula-table-wrap, .home-matricula-wrap { max-width: 100%; overflow-x: auto; }
+  .login-left, .login-right { min-width: 0; padding: clamp(28px, 5vw, 90px); }
+  .login-form { width: 100%; }
+  .login-brand { position: static; margin-bottom: 28px; }
+  .login-form { margin-top: 0; }
+  @media (min-width: 801px) {
+    .login-right { align-items: center; }
+    .login-brand { width: 100%; max-width: 420px; }
+  }
+  @media (max-width: 800px) {
+    .body-row { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; padding: 0; border-right: 0; border-bottom: 1px solid #e5e7eb; overflow-x: auto; align-items: stretch; }
+    .nav-item { flex: 1 0 64px; width: auto; padding: 10px 4px; border-left: 0; border-bottom: 3px solid transparent; font-size: 11px; }
+    .nav-item.active { border-left: 0; border-bottom: 3px solid #e63950; }
+    .nav-item i { font-size: 21px; }
+    .nav-dots { flex: 0 0 30px; align-self: center; margin: 0; text-align: center; }
+    .main, .home-wrap { padding: 20px 16px; }
+    .home-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .class-card, .matricula-card, .estado-tramite-card { max-width: 100%; }
+    .topbar .menu-btn { width: 46px; flex-shrink: 0; }
+    .topbar .brand { padding: 0 10px; min-width: 0; }
+    .topbar .logo-img { max-width: 115px; height: auto; max-height: 28px; }
+    .topbar .right { gap: 8px; padding: 0 10px; min-width: 0; }
+    .topbar .user-info { min-width: 0; }
+    .topbar .greeting { overflow-wrap: anywhere; }
+    .topbar .avatar { flex-shrink: 0; width: 30px; height: 30px; }
+    .topbar .help-icon, .topbar .divider { display: none; }
+    .home-header-row, .cal-toolbar { flex-wrap: wrap; gap: 12px; }
+    .cal-week-select { flex: 1 1 200px; }
+    .cal-select { min-width: 0; }
+    .summary-card { padding: 16px; }
+    .summary-grid { gap: 10px 14px; }
+    .course-card { padding: 14px 12px; gap: 10px; }
+    .course-details-inner { padding: 8px 14px 18px; }
+    .detail-row, .stats-row { flex-wrap: wrap; gap: 10px 24px; }
+    .evals-list li { gap: 5px; }
+    .ev-score { flex-shrink: 0; }
+    .promedio-bar, .pago-row, .pago-total-card { gap: 10px; flex-wrap: wrap; }
+    .tramites-cards-row { gap: 12px; }
+    .tramite-option-card { min-width: min(220px, 100%); }
+    .link-card { min-width: min(130px, 100%); }
+    #matriculaLink { max-width: 100%; }
+    .login-right { width: 100%; padding: 32px 24px; align-items: center; }
+    .login-brand { width: 100%; max-width: 420px; }
+    .login-input-wrap input, .tramites-search input, select.periodo-select { font-size: 16px; }
+  }
+  @media (max-width: 400px) {
+    .main, .home-wrap { padding: 16px 12px; }
+    h1.page-title { font-size: 24px; }
+    .summary-grid { grid-template-columns: minmax(0, 1fr); }
+    .topbar .right { gap: 5px; padding: 0 6px; }
+    .topbar .brand { padding: 0 6px; }
+    .topbar .logo-img { max-width: 90px; }
+    .topbar .menu-btn { width: 40px; }
+    .topbar .user-info .greeting { font-size: 12px; }
+    .topbar .user-info .user-code { font-size: 10px; }
+    .login-right { padding: 24px 16px; }
+    .login-form h2 { font-size: 26px; }
+  }
+
 </style>
 </head>
 <body>
