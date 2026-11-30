@@ -141,6 +141,50 @@
   .nav-item.active i { color: #e2574c; }
   .nav-dots { margin-top: 8px; font-size: 20px; color: #9ca3af; letter-spacing: 2px; cursor: pointer; }
 
+  .sidebar-top, .sidebar-backdrop { display: none; }
+  .sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .sidebar-user .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #d1d5db;
+    flex-shrink: 0;
+  }
+  .sidebar-user-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    min-width: 0;
+  }
+  .sidebar-user-text .greeting {
+    font-size: 14px;
+    color: #6b7280;
+  }
+  .sidebar-user-text .greeting b { color: #111827; }
+  .sidebar-user-text .user-code {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 600;
+  }
+  .sidebar-actions { display: none; }
+  .sidebar-close, .sidebar-help-btn {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .sidebar-nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   /* Main content */
   .main {
     flex: 1;
@@ -1209,12 +1253,102 @@
     .login-brand { width: 100%; max-width: 420px; }
   }
   @media (max-width: 800px) {
-    .body-row { flex-direction: column; }
-    .sidebar { width: 100%; flex-direction: row; padding: 0; border-right: 0; border-bottom: 1px solid #e5e7eb; overflow-x: auto; align-items: stretch; }
-    .nav-item { flex: 1 0 64px; width: auto; padding: 10px 4px; border-left: 0; border-bottom: 3px solid transparent; font-size: 11px; }
-    .nav-item.active { border-left: 0; border-bottom: 3px solid #e63950; }
-    .nav-item i { font-size: 21px; }
-    .nav-dots { flex: 0 0 30px; align-self: center; margin: 0; text-align: center; }
+    .body-row { display: block; }
+    .sidebar-backdrop {
+      display: block;
+      position: fixed;
+      inset: 56px 0 0 0;
+      background: rgba(17, 24, 39, 0.18);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, visibility .25s ease;
+      z-index: 40;
+    }
+    .sidebar {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      width: min(82vw, 320px);
+      height: calc(100vh - 56px);
+      background: #ffffff;
+      border-right: 1px solid #e5e7eb;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+      overflow-y: auto;
+      z-index: 50;
+      transform: translateX(-104%);
+      transition: transform .28s ease;
+    }
+    body.drawer-open .sidebar { transform: translateX(0); }
+    body.drawer-open .sidebar-backdrop {
+      opacity: 1;
+      visibility: visible;
+    }
+    .sidebar-top {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 108px;
+      border-bottom: 1px solid #eef2f7;
+      background: #fff;
+    }
+    .sidebar-user {
+      flex: 1;
+      padding: 22px 18px;
+      align-items: center;
+    }
+    .sidebar-actions {
+      width: 74px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      border-left: 1px solid #eef2f7;
+    }
+    .sidebar-close {
+      height: 54px;
+      background: linear-gradient(135deg, #ff8a80, #e63950);
+      color: #ffffff;
+      font-size: 22px;
+    }
+    .sidebar-help-btn {
+      flex: 1;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 22px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .sidebar-nav { padding: 8px 0; }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 18px;
+      padding: 20px 24px;
+      border-left: 4px solid transparent;
+      border-bottom: none;
+      font-size: 17px;
+      font-weight: 500;
+      text-align: left;
+    }
+    .nav-item.active { border-left: 4px solid #ff5a6d; }
+    .nav-item i {
+      width: 28px;
+      min-width: 28px;
+      font-size: 27px;
+    }
+    .nav-dots {
+      margin: 2px 0 20px 24px;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: 3px;
+      color: #6b7280;
+      text-align: left;
+    }
     .main, .home-wrap { padding: 20px 16px; }
     .home-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .class-card, .matricula-card, .estado-tramite-card { max-width: 100%; }
@@ -1321,14 +1455,30 @@
 </div>
 
 <div class="body-row">
-<nav class="sidebar">
-  <button class="nav-item active" data-view="inicio"><i class="ti ti-home"></i>Inicio</button>
-  <button class="nav-item" data-view="calendario"><i class="ti ti-calendar"></i>Calendario</button>
-  <button class="nav-item" data-view="cursos"><i class="ti ti-book"></i>Cursos</button>
-  <button class="nav-item" data-view="pagos"><i class="ti ti-credit-card"></i>Pagos</button>
-  <button class="nav-item" data-view="tramites"><i class="ti ti-file-text"></i>Trámites</button>
-  <div class="nav-dots">···</div>
+<nav class="sidebar" id="sidebarNav">
+  <div class="sidebar-top">
+    <div class="sidebar-user">
+      <img class="avatar" src="data:image/png;base64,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" alt="Avatar de usuario">
+      <div class="sidebar-user-text">
+        <span class="greeting">Hola, <b>Jesus</b></span>
+        <span class="user-code">U25214178</span>
+      </div>
+    </div>
+    <div class="sidebar-actions">
+      <button class="sidebar-close" id="sidebarClose" aria-label="Cerrar menú"><i class="ti ti-arrow-left"></i></button>
+      <button class="sidebar-help-btn" aria-label="Ayuda"><i class="ti ti-help"></i></button>
+    </div>
+  </div>
+  <div class="sidebar-nav">
+    <button class="nav-item active" data-view="inicio"><i class="ti ti-home"></i><span>Inicio</span></button>
+    <button class="nav-item" data-view="calendario"><i class="ti ti-calendar"></i><span>Calendario</span></button>
+    <button class="nav-item" data-view="cursos"><i class="ti ti-book"></i><span>Cursos</span></button>
+    <button class="nav-item" data-view="pagos"><i class="ti ti-credit-card"></i><span>Pagos</span></button>
+    <button class="nav-item" data-view="tramites"><i class="ti ti-file-text"></i><span>Trámites</span></button>
+  </div>
+  <div class="nav-dots" aria-label="Más opciones">···</div>
 </nav>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
 <div class="home-wrap visible" id="view-inicio">
   <div class="banner-carousel">
@@ -1856,6 +2006,29 @@ courses.forEach((c, i) => {
 
 // View switching
 const navItems = document.querySelectorAll('.nav-item');
+const menuBtn = document.querySelector('.menu-btn');
+const sidebarCloseBtn = document.getElementById('sidebarClose');
+const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+function isMobileLayout() {
+  return window.innerWidth <= 800;
+}
+function openSidebar() {
+  if (isMobileLayout()) document.body.classList.add('drawer-open');
+}
+function closeSidebar() {
+  document.body.classList.remove('drawer-open');
+}
+menuBtn?.addEventListener('click', () => {
+  if (isMobileLayout()) openSidebar();
+});
+sidebarCloseBtn?.addEventListener('click', closeSidebar);
+sidebarBackdrop?.addEventListener('click', closeSidebar);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeSidebar();
+});
+window.addEventListener('resize', () => {
+  if (!isMobileLayout()) closeSidebar();
+});
 const views = {
   inicio: document.getElementById('view-inicio'),
   cursos: document.getElementById('view-cursos'),
@@ -1873,7 +2046,10 @@ function showView(target) {
   });
 }
 navItems.forEach(item => {
-  item.addEventListener('click', () => showView(item.dataset.view));
+  item.addEventListener('click', () => {
+    showView(item.dataset.view);
+    if (isMobileLayout()) closeSidebar();
+  });
 });
 
 // Matrícula card opens the matricula view; back link returns to Inicio
