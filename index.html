@@ -1402,9 +1402,9 @@
     <div class="summary-grid">
       <div>Campus: <span class="val">Arequipa</span></div>
       <div>Cantidad de créditos: <span class="val">24</span></div>
-      <div>Cursos matriculados: <span class="val">09</span></div>
-      <div>Mérito - Orden: <span class="val">116</span></div>
-      <div>Promedio: <span class="val">16</span></div>
+      <div>Cursos matriculados: <span class="val">06</span></div>
+      <div>Mérito - Orden: <span class="val">80</span></div>
+      <div>Promedio: <span class="val">17</span></div>
       <div>Horas semanales: <span class="val">28</span></div>
       <div>Ciclo relativo: <span class="val">03</span></div>
       <div>Mérito - Pertenece: <span class="val">90</span></div>
@@ -1811,7 +1811,7 @@ function buildDetails(c) {
       ` : ''}
       <div class="formula-box">Fórmula: ${c.formula}</div>
       <div class="promedio-bar">
-        <div class="left"><i class="ti ti-file-description"></i>Promedio: ${c.promedio}</div>
+        <div class="left"><i class="ti ti-file-description"></i>Promedio:</div>
         <div class="right">${c.aprobado ? 'Pendiente' : c.status}</div>
       </div>
       ${c.aprobado ? `
@@ -1831,7 +1831,7 @@ courses.forEach((c, i) => {
   const isRetirado = c.status === 'Retirado';
   const card = document.createElement('div');
   card.className = 'course-card' + (isRetirado ? ' retirado' : '');
-  const displayStatus = c.aprobado ? `Pendiente | Promedio: ${c.promedio}` : c.status;
+  const displayStatus = c.aprobado ? `Pendiente | Promedio:` : c.status;
   card.innerHTML = `
     <div>
       <div class="course-title">${c.name} (${c.code})</div>
