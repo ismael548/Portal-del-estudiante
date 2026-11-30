@@ -1826,8 +1826,8 @@ const courses = [
     modalidad: "Presencial",
     horas: "3.0", nroVez: 1, seccion: "-",
     evaluaciones: [
-      { name: "Practica calificada 1 (PC1)", score: "14" },
-      { name: "Practica calificada 2 (PC2)", score: "11" },
+      { name: "Practica calificada 1 (PC1)", score: "15" },
+      { name: "Practica calificada 2 (PC2)", score: "15" },
       { name: "Laboratorio calificado (LC)", score: "14" },
       { name: "Examen final (EXFN)", score: "" }
     ],
@@ -1841,10 +1841,11 @@ const courses = [
     modalidad: "Presencial",
     horas: "3.0", nroVez: 1, seccion: "55113",
     evaluaciones: [
-      { name: "Practica calificada 1 (PC1)", score: "15" },
-      { name: "Practica calificada 2 (PC2)", score: "16" },
+      { name: "Practica calificada 1 (PC1)", score: "14" },
+      { name: "Practica calificada 2 (PC2)", score: "15" },
       { name: "Participacion en clase (PA)", score: "17" },
-      { name: "Examen final (EXFN)", score: "" }
+      { name: "Practica calificada 3 (PC2)", score: "17" },
+      { name: "Portafolio final (PTF)", score: "" }
     ],
     formula: "30%*[EXFN] + 20%*[PA] + 25%*[PC1] + 25%*[PC2]",
     promedio: "17",
@@ -1856,10 +1857,11 @@ const courses = [
     modalidad: "Virtual 24/7",
     horas: "3.0", nroVez: 1, seccion: "17112",
     evaluaciones: [
-      { name: "Tarea academica 1 (TA1)", score: "17" },
-      { name: "Tarea academica 2 (TA2)", score: "16" },
-      { name: "Tarea academica 3 (TA3)", score: "16" },
+      { name: "Tarea academica 1 (TA1)", score: "19" },
+      { name: "Tarea academica 2 (TA2)", score: "19" },
+      { name: "Tarea academica 3 (TA3)", score: "19" },
       { name: "Participacion en clase (PA)", score: "18" },
+      { name: "Practica calificada (PC)", score: "18" },
       { name: "Proyecto final (PROY)", score: "" }
     ],
     formula: "35%*[PA] + 20%*[PROY] + 15%*[TA1] + 15%*[TA2] + 15%*[TA3]",
@@ -1873,11 +1875,9 @@ const courses = [
     horas: "4.0", nroVez: 1, seccion: "43998",
     evaluaciones: [
       { name: "Practica calificada 1 (PC1)", score: "12" },
-      { name: "Practica calificada 2 (PC2)", score: "11" },
-      { name: "Avance de portafolio (AP)", score: "13" },
+      { name: "Practica calificada 2 (PC2)", score: "13" },
       { name: "Practica calificada 3 (PC3)", score: "13" },
-      { name: "Participacion en clase (PA)", score: "16" },
-      { name: "Portafolio final (PTF)", score: "" }
+      { name: "Examen final (EXFN)", score: "16" }
     ],
     formula: "20%*[AP] + 10%*[PA] + 15%*[PC1] + 15%*[PC2] + 15%*[PC3] + 25%*[PTF]",
     promedio: "14",
@@ -1897,11 +1897,11 @@ const courses = [
     subEvaluaciones: {
       title: "Laboratorio de mecanica clasica",
       items: [
-        { name: "Laboratorio calificado (LC)", score: "12" }
+        { name: "Laboratorio calificado (LC)", score: "17" }
       ]
     },
     formula: "40%*[EXFN] + 15%*[LC] + 15%*[PC1] + 15%*[PC2] + 15%*[PC3]",
-    promedio: "14",
+    promedio: "",
     aprobado: true
   },
   {
@@ -1910,14 +1910,13 @@ const courses = [
     modalidad: "Presencial",
     horas: "5.1", nroVez: 1, seccion: "44336",
     evaluaciones: [
-      { name: "Practica calificada 1 (PC1)", score: "16" },
-      { name: "Practica calificada 2 (PC2)", score: "12" },
-      { name: "Practica calificada 3 (PC3)", score: "13" },
-      { name: "Examen final (EXFN)", score: "15" },
-      { name: "Laboratorio calificado (LC)", score: "12" }
+      { name: "Laboratorio calificado 1 (PC1)", score: "16" },
+      { name: "Laboratorio calificado 2 (PC2)", score: "15" },
+      { name: "Laboratorio calificado 3 (PC3)", score: "18" },
+      { name: "Laboratorio calificado 4 (EXFN)", score: "15" }
     ],
     formula: "40%*[EXFN] + 15%*[LC] + 15%*[PC1] + 15%*[PC2] + 15%*[PC3]",
-    promedio: "14",
+    promedio: "17",
     aprobado: true
   }
 ];
